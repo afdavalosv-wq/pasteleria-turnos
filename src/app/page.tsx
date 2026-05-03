@@ -20,7 +20,8 @@ export default function DashboardPage() {
         .map((s) => s.employeeId)
     );
 
-    const minimumRequired = Number(branch.minByDay[String(dayOfWeek)]) || 0;
+    const dowKey = String(dayOfWeek) as keyof typeof branch.minByDay;
+const minimumRequired = Number(branch.minByDay[dowKey]) || 0;
     const assignedCount = assignedUnique.size;
     const isCovered = assignedCount >= minimumRequired;
     const missingCount = Math.max(0, minimumRequired - assignedCount);
